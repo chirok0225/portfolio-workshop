@@ -97,6 +97,10 @@
             예매 생성·조회·취소 API를 구현하고, 동시 요청 시 생기는
             <strong>중복 예매</strong>와 <strong>매수 초과</strong> 문제를 해결했습니다.
           </p>
+          <p class="overview__note">
+            <span class="overview__note-num">feat 19 · test 19</span>
+            기능 커밋마다 테스트를 함께 작성했습니다.
+          </p>
         </div>
         <dl class="info">
           <div>
@@ -112,11 +116,20 @@
             <dd>팀원 · 백엔드<br>예매 도메인 및 Redis 도입 담당</dd>
           </div>
           <div>
+            <dt>담당</dt>
+            <dd>
+              <ul class="duties">
+                <li>예매 생성 · 내 예매 목록(상태 필터, 페이징) · 상세 · 취소 API</li>
+                <li>1인 회차당 3매 제한, 예매 오픈 시각 규칙</li>
+                <li>Redis 좌석 조회 캐시 · 회원 분산 락 · Lua 좌석 일괄 잠금</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
             <dt>기술</dt>
             <dd>
               <ul class="tags">
                 <li>Java 21</li>
-                <li>Kotlin</li>
                 <li>Spring Boot</li>
                 <li>Spring Data JPA</li>
                 <li>MySQL</li>
@@ -141,7 +154,7 @@
         <div class="metric">
           <p class="metric__label">같은 회차 좌석 조회 100회 시 DB 조회</p>
           <p class="metric__value">100<small>회</small><span class="metric__arrow">→</span>1<small>회</small></p>
-          <p class="metric__note">Redis 캐시 적용</p>
+          <p class="metric__note">Redis 캐시 · 장애 시 DB로 우회</p>
         </div>
         <div class="metric metric--alt">
           <p class="metric__label">1인 3매 제한, 동시 예매 4건</p>
@@ -218,8 +231,8 @@
               전체 그림을 볼 수 있는 <span class="grad">폭넓은 지식</span>이 필요하다는 것을 배웠습니다.
             </blockquote>
             <figcaption>
-              맡은 예매 기능 구현에 집중하다 보니 화면과 서버의 예매 기간 기준이 어긋난 것을 뒤늦게 발견했습니다.
-              프로젝트 전체 구성을 그리며 작업하는 데 부족함을 느꼈습니다.
+              개발 단계에서 어떤 기능을 어떻게 구현할지에만 집중했습니다. 작업을 시작하기 전에
+              프로젝트 전반의 구성과 설계를 이해하고 전체 그림을 그리는 역량이 더 필요하다고 느꼈습니다.
             </figcaption>
           </figure>
         </div>

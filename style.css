@@ -386,6 +386,42 @@ strong { font-weight: 700; color: var(--text); }
 
 .info dd { font-size: 15px; }
 
+.duties {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+.duties li { position: relative; padding-left: 12px; }
+.duties li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-weak);
+}
+
+.overview__note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-weak);
+}
+.overview__note-num {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-family: var(--mono), sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
 .info__link {
   color: var(--primary);
   font-weight: 600;
