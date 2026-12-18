@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>백엔드 개발자 포트폴리오</title>
+  <title>Chiro | 백엔드 개발자 포트폴리오</title>
   <meta name="description" content="동시성과 정합성 문제를 끝까지 파고드는 백엔드 개발자의 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css">
@@ -14,7 +14,7 @@
   <!-- 상단 고정 내비게이션 -->
   <header class="nav">
     <div class="container nav__inner">
-      <a href="#intro" class="nav__logo">Backend<span>.</span></a>
+      <a href="#intro" class="nav__logo">Backend<span>.</span><small class="nav__handle">chiro</small></a>
       <nav class="nav__menu">
         <a href="#intro">소개</a>
         <a href="#projects">프로젝트</a>
@@ -89,6 +89,14 @@
         </div>
         <dl class="info">
           <div>
+            <dt>기간</dt>
+            <dd>2026.11.23 – 2026.12.07</dd>
+          </div>
+          <div>
+            <dt>인원</dt>
+            <dd>백엔드 4명</dd>
+          </div>
+          <div>
             <dt>역할</dt>
             <dd>팀원 · 백엔드<br>예매 도메인 및 Redis 도입 담당</dd>
           </div>
@@ -107,15 +115,17 @@
               </ul>
             </dd>
           </div>
+          <div>
+            <dt>코드</dt>
+            <dd><a class="info__link" href="https://github.com/prgrms-be-devcourse/NBE13-15-2-team01" target="_blank" rel="noopener">GitHub 저장소 ↗</a></dd>
+          </div>
         </dl>
       </div>
 
       <!-- 벤토 그리드: 이미지 + 성과 수치 -->
       <div class="bento reveal">
         <div class="bento__image">
-          <!-- 서비스 이미지: images/service.png 를 넣고 아래 주석을 풀고 span 을 지우세요 -->
-          <!-- <img src="images/service.png" alt="공연 티케팅 예매 시스템 화면"> -->
-          <span>서비스 이미지 준비 중</span>
+          <img src="images/img.png" alt="공연 티케팅 예매 시스템 화면">
         </div>
         <div class="metric">
           <p class="metric__label">같은 회차 좌석 조회 100회 시 DB 조회</p>
@@ -128,6 +138,13 @@
           <p class="metric__note">DB 제약 · 비관적 락 · 분산 락</p>
         </div>
       </div>
+
+      <!-- 상세 내용: 트러블 슈팅 + 회고 (접었다 펴기) -->
+      <details class="more">
+        <summary class="more__toggle">
+          <span class="more__label">트러블 슈팅 · 회고</span>
+          <span class="more__arrow" aria-hidden="true">▾</span>
+        </summary>
 
       <!-- 트러블 슈팅: 왼쪽 고정 제목 + 오른쪽 내용 -->
       <div class="trouble">
@@ -193,6 +210,7 @@
           프로젝트 전체 구성을 그리며 작업하는 데 부족함을 느꼈습니다.
         </figcaption>
       </figure>
+      </details>
     </div>
   </section>
 
@@ -205,8 +223,7 @@
         <h2 class="section-title">함께 일하고 싶습니다.</h2>
         <p class="contact__desc">읽어 주셔서 감사합니다. 편하게 연락 주세요.</p>
         <div class="contact__links">
-          <!-- TODO: 실제 이메일로 바꿔 주세요 -->
-          <a href="mailto:your@email.com" class="btn btn--primary">이메일</a>
+          <a href="mailto:chirok0225@gmail.com" class="btn btn--primary">이메일</a>
           <a href="https://github.com/chirok0225" class="btn btn--ghost" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -231,6 +248,11 @@
         : matchMedia('(prefers-color-scheme: dark)').matches;
       root.dataset.theme = isDark ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+
+    // 인쇄(PDF 저장) 시에는 접힌 내용을 모두 펼침
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details').forEach((d) => { d.open = true; });
     });
 
     // 스크롤 시 요소가 부드럽게 나타나는 효과
