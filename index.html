@@ -139,77 +139,79 @@
         </div>
       </div>
 
-      <!-- 상세 내용: 트러블 슈팅 + 회고 (접었다 펴기) -->
-      <details class="more">
-        <summary class="more__toggle">
-          <span class="more__label">트러블 슈팅 · 회고</span>
-          <span class="more__arrow" aria-hidden="true">▾</span>
+      <!-- 상세 내용: 트러블 슈팅 + 회고 (접었다 펴는 카드) -->
+      <details class="more reveal">
+        <summary class="more__head">
+          <div class="more__text">
+            <p class="eyebrow">TROUBLE SHOOTING · RETROSPECTIVE</p>
+            <h4 class="more__title">잠금을 걸었는데도 3매 제한이 뚫린 문제</h4>
+            <p class="more__tags">MySQL · 비관적 락 · 트랜잭션 스냅샷</p>
+          </div>
+          <span class="more__btn">
+            <span class="more__btn-text"></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         </summary>
 
-      <!-- 트러블 슈팅: 왼쪽 고정 제목 + 오른쪽 내용 -->
-      <div class="trouble">
-        <aside class="trouble__side reveal">
-          <p class="eyebrow">TROUBLE SHOOTING</p>
-          <h4 class="trouble__title">잠금을 걸었는데도<br>3매 제한이 뚫린 문제</h4>
-          <p class="trouble__tags">MySQL · 비관적 락 · 트랜잭션 스냅샷</p>
-        </aside>
+        <div class="more__body">
+          <!-- 트러블 슈팅: 왼쪽 과정 + 오른쪽 전/후 비교 -->
+          <div class="trouble">
+            <ol class="steps">
+              <li class="step step--problem">
+                <span class="step__label">문제</span>
+                <p>회원 행에 비관적 락을 걸었지만 동시 요청 4건이 <strong>모두 성공</strong>했습니다.</p>
+              </li>
+              <li class="step step--cause">
+                <span class="step__label">원인</span>
+                <p>MySQL은 트랜잭션의 <strong>첫 조회 시점 스냅샷</strong>을 계속 봅니다. 잠금보다 앞선 조회에서 스냅샷이 찍혀, 앞 요청이 저장한 데이터를 보지 못했습니다.</p>
+              </li>
+              <li class="step step--solve">
+                <span class="step__label">해결</span>
+                <p>잠금 위치를 바꿔 가며 테스트해 원인을 확인하고, 잠금을 <strong>트랜잭션의 첫 조회</strong>로 옮겨 3건만 성공하는 것을 확인했습니다.</p>
+              </li>
+            </ol>
 
-        <div class="trouble__main">
-          <ol class="steps reveal">
-            <li class="step step--problem">
-              <span class="step__label">문제</span>
-              <p>회원 행에 비관적 락을 걸었지만 동시 요청 4건이 <strong>모두 성공</strong>했습니다.</p>
-            </li>
-            <li class="step step--cause">
-              <span class="step__label">원인</span>
-              <p>MySQL은 트랜잭션의 <strong>첫 조회 시점 스냅샷</strong>을 계속 봅니다. 잠금보다 앞선 조회에서 스냅샷이 찍혀, 앞 요청이 저장한 데이터를 보지 못했습니다.</p>
-            </li>
-            <li class="step step--solve">
-              <span class="step__label">해결</span>
-              <p>잠금 위치를 바꿔 가며 테스트해 원인을 확인하고, 잠금을 <strong>트랜잭션의 첫 조회</strong>로 옮겨 3건만 성공하는 것을 확인했습니다.</p>
-            </li>
-          </ol>
+            <div class="trouble__aside">
+              <div class="compare">
+                <div class="compare__col compare__col--before">
+                  <p class="compare__tag">Before</p>
+                  <ol>
+                    <li>일반 조회 <em>← 스냅샷 생성</em></li>
+                    <li>회원 행 잠금</li>
+                    <li>예매 수 확인 (오래된 스냅샷)</li>
+                  </ol>
+                  <p class="compare__result">4건 모두 성공 ✕</p>
+                </div>
+                <div class="compare__col compare__col--after">
+                  <p class="compare__tag">After</p>
+                  <ol>
+                    <li>회원 행 잠금 <em>← 첫 조회</em></li>
+                    <li>예매 수 확인 (최신 데이터)</li>
+                    <li>예매 저장</li>
+                  </ol>
+                  <p class="compare__result">3건만 성공 ✓</p>
+                </div>
+              </div>
 
-          <!-- 전/후 비교 -->
-          <div class="compare reveal">
-            <div class="compare__col compare__col--before">
-              <p class="compare__tag">Before</p>
-              <ol>
-                <li>일반 조회 <em>← 스냅샷 생성</em></li>
-                <li>회원 행 잠금</li>
-                <li>예매 수 확인 (오래된 스냅샷)</li>
-              </ol>
-              <p class="compare__result">4건 모두 성공 ✕</p>
-            </div>
-            <div class="compare__col compare__col--after">
-              <p class="compare__tag">After</p>
-              <ol>
-                <li>회원 행 잠금 <em>← 첫 조회</em></li>
-                <li>예매 수 확인 (최신 데이터)</li>
-                <li>예매 저장</li>
-              </ol>
-              <p class="compare__result">3건만 성공 ✓</p>
+              <div class="lesson">
+                <span class="lesson__label">💡 배운 점</span>
+                <p>잠금은 순서만 정할 뿐, <strong>잠금 이후에 읽은 데이터인지</strong>까지 봐야 합니다.</p>
+              </div>
             </div>
           </div>
 
-          <div class="lesson reveal">
-            <span class="lesson__label">💡 배운 점</span>
-            <p>잠금은 순서만 정할 뿐, <strong>잠금 이후에 읽은 데이터인지</strong>까지 봐야 합니다.</p>
-          </div>
+          <!-- 회고 -->
+          <figure class="retro">
+            <p class="eyebrow">RETROSPECTIVE</p>
+            <blockquote>
+              전체 그림을 볼 수 있는 <span class="grad">폭넓은 지식</span>이 필요하다는 것을 배웠습니다.
+            </blockquote>
+            <figcaption>
+              맡은 예매 기능 구현에 집중하다 보니 화면과 서버의 예매 기간 기준이 어긋난 것을 뒤늦게 발견했습니다.
+              프로젝트 전체 구성을 그리며 작업하는 데 부족함을 느꼈습니다.
+            </figcaption>
+          </figure>
         </div>
-      </div>
-
-      <!-- 회고: 인용문 스타일 -->
-      <figure class="retro reveal">
-        <p class="eyebrow">RETROSPECTIVE</p>
-        <blockquote>
-          전체 그림을 볼 수 있는 <span class="grad">폭넓은 지식</span>이 필요하다는 것을 배웠습니다.
-        </blockquote>
-        <figcaption>
-          맡은 예매 기능 구현에 집중하다 보니 화면과 서버의 예매 기간 기준이 어긋난 것을 뒤늦게 발견했습니다.
-          프로젝트 전체 구성을 그리며 작업하는 데 부족함을 느꼈습니다.
-        </figcaption>
-      </figure>
       </details>
     </div>
   </section>
